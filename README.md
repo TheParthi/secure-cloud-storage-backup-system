@@ -2,9 +2,19 @@
 
 **Live site: https://theparthi.github.io/secure-cloud-storage-backup-system/**
 
-A student project that stores documents safely on AWS and then tests the recovery by breaking things on purpose. The site lets you run both drills step by step, next to the real console screenshots.
+A student project that stores documents safely on AWS and then tests the recovery by breaking things on purpose. The site is a working version of the same idea, and also replays the two AWS drills next to the console screenshots.
 
-## What was built
+## What the site does
+
+- Stores your files encrypted with your password (AES-256-GCM, key from PBKDF2 with 600,000 rounds)
+- Keeps every version. Deleting adds a marker, so a file can be brought back
+- Takes snapshots, by hand or once a day when you open it, and restores them, even after "Delete forever"
+- Saves the whole vault as one encrypted backup file and restores it on any device
+- Checks that every stored copy still opens
+
+Files stay in your browser. The site is not connected to AWS, a lost password cannot be recovered, and clearing site data removes the vault, so keep a backup file. Files can be up to 50 MB each.
+
+## What was built on AWS
 
 | Service | Used for |
 |---|---|

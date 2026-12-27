@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure cloud storage and backup on AWS: two recovery drills</title>
+<meta name="description" content="A student project on AWS: a private, versioned S3 bucket and EBS snapshots, tested by deleting a file and pulling a disk. Run both drills yourself.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23ff9a2e'/><path d='M3 4h10v2.500H3zM3 7.500h10V10H3zM3 11h10v2H3z' fill='%2317130b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="drill file" id="file" data-step="0">
+  <div class="wrap">
+    <header class="bar"><strong>Secure Cloud Storage and Backup</strong><a href="https://github.com/TheParthi/secure-cloud-storage-backup-system">Source on GitHub</a></header>
+    <h1>Delete the file. Then get it back.</h1>
+    <p class="lead">This AWS project stores documents in a private bucket and keeps disk backups, then breaks both on purpose. Run the same drills here.</p>
+    <div class="stage">
+      <div class="text"><div aria-live="polite"><h2 class="t"></h2><p class="b"></p></div><button class="go"></button><ol class="dots" aria-hidden="true"></ol></div>
+      <div class="bucket" aria-hidden="true">
+        <p class="cap">secure-cloud-doc-storage</p>
+        <div class="stack">
+          <div class="slab marker"><b>Delete marker</b><span>7 Feb 2026, 20:15</span><span>0 B</span></div>
+          <div class="slab doc"><b>Bonafide_IITM.pdf</b><span>7 Feb 2026, 19:45</span><span>78.9 KB</span></div>
+          <div class="slab other"><b>Personal.pdf</b><span>7 Feb 2026, 19:39</span><span>1.9 MB</span></div>
+        </div>
+      </div>
+    </div>
+    <figure><img class="shot" width="1100" height="600" alt=""><figcaption></figcaption></figure>
+  </div>
+</section>
+<main>
+<section class="drill disk" id="disk" data-step="0">
+  <div class="wrap">
+    <h2 class="big">Pull the disk. Build a new one.</h2>
+    <div class="stage">
+      <div class="text"><div aria-live="polite"><h3 class="t"></h3><p class="b"></p></div><button class="go"></button><ol class="dots" aria-hidden="true"></ol></div>
+      <div class="rack" aria-hidden="true">
+        <div class="server"><b>Backup-Server</b><span>EC2, t3.micro, Mumbai</span><div class="bay"><i>Empty bay</i></div></div>
+        <div class="vol old"><b>Disk</b><span>20 GiB</span></div>
+        <div class="vol new"><b>New disk</b><span>From snapshot</span></div>
+        <div class="snap"><b>daily-ebs-backup</b><span>Snapshot</span></div>
+      </div>
+    </div>
+    <figure><img class="shot" width="1100" height="600" alt="" loading="lazy"><figcaption></figcaption></figure>
+  </div>
+</section>
+<section class="facts"><div class="wrap">
+  <h2 class="big">What was set up</h2>
+  <dl>
+    <div><dt>Amazon S3</dt><dd>One private bucket for PDF files. Public access is blocked, versioning is on, and files are encrypted at rest (SSE-S3).</dd></div>
+    <div><dt>Amazon EC2</dt><dd>One small server that stands in for an office machine with a disk that can fail.</dd></div>
+    <div><dt>Amazon EBS</dt><dd>An encrypted disk on that server, copied to a snapshot. A new disk can be built from the snapshot at any time.</dd></div>
+    <div><dt>AWS IAM</dt><dd>Two roles on paper: an admin manages storage, backups and recovery; a user can upload and read PDFs. They were designed, not enforced in the account.</dd></div>
+  </dl>
+</div></section>
+<section class="limits"><div class="wrap two">
+  <div><h2 class="big">What the drills do not prove</h2></div>
+  <div>
+    <p>The snapshot was taken of an empty disk: the console lists its full size as 0 B. The disk drill shows that the recovery steps work, not that data came back.</p>
+    <p>The snapshot was made by hand. A real setup would take them on a schedule and rehearse a restore with real files.</p>
+    <p>There is no screenshot of the file list after the delete marker was removed, so that last step rests on the written report.</p>
+    <p class="links"><a href="https://github.com/TheParthi/secure-cloud-storage-backup-system/blob/main/Reports/Cloud_Project.pdf">Read the full report (PDF)</a><a href="https://github.com/TheParthi/secure-cloud-storage-backup-system/blob/main/Architecture/Architecture.png">See the architecture diagram</a></p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Built by Parthiban Gunasekaran. This page replays the drills in your browser; it does not touch an AWS account.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,34 +1,33 @@
-> üåê **Live site:** https://theparthi.github.io/secure-cloud-storage-backup-system/
+# Secure Cloud Storage and Backup on AWS
 
-# Secure Cloud Storage & Backup Management System
+**Live site: https://theparthi.github.io/secure-cloud-storage-backup-system/**
 
-## Project Overview
-This project demonstrates a secure, data-protectionñfirst cloud storage and backup solution using AWS cloud services. The system ensures data availability, controlled access, and reliable recovery from accidental deletion and disk failures.
+A student project that stores documents safely on AWS and then tests the recovery by breaking things on purpose. The site lets you run both drills step by step, next to the real console screenshots.
 
-## Services Used
-- Amazon S3 (Object Storage)
-- Amazon EC2
-- Amazon EBS
-- EBS Snapshots
-- AWS IAM (Conceptual)
+## What was built
 
-## Key Features
-- Secure storage of PDF documents
-- Versioning-based recovery for accidental deletions
-- Snapshot-based recovery for disk failures
-- Encryption at rest and in transit
-- Role-based access control (Admin vs User)
+| Service | Used for |
+|---|---|
+| Amazon S3 | Private bucket for PDF files: public access blocked, versioning on, encrypted at rest (SSE-S3) |
+| Amazon EC2 | A small server with a data disk |
+| Amazon EBS | The disk, plus a snapshot used as its backup |
+| AWS IAM | Admin and user roles, designed on paper only |
 
-## Failure Scenarios Simulated
-1. Accidental deletion of PDF file from S3
-2. Disk failure of EBS volume
+## The two drills
 
-## Recovery Mechanisms
-- S3 Versioning (Delete Marker removal)
-- EBS Snapshot restoration
+1. **A file is deleted by mistake.** S3 versioning hides the file behind a delete marker. Removing the marker brings the file back.
+2. **A disk fails.** The disk is detached, a new one is created from the snapshot, and it is attached in the same place.
 
-## Project Type
-default: Cloud Administration / Cloud Storage & Backup Management
+## Limits
 
-## Author
-default: &lt;Your Name&gt;
+- The snapshot was taken of an empty disk (0 B), so the disk drill shows the steps work, not that data came back.
+- The snapshot was made by hand. Scheduled snapshots would be the next step.
+
+## In this repository
+
+- `Reports/Cloud_Project.pdf`: the full report
+- `Architecture/Architecture.png`: the architecture diagram
+- `Screenshots/`: the original console screenshots
+- `docs/`: the website (plain HTML, CSS and JavaScript)
+
+Built by Parthiban Gunasekaran.
